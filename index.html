@@ -24,6 +24,8 @@
 <body>
   <header class="kopf">
     <h1 id="titel">Sortiment</h1>
+    <!-- Platz für Ansichts-Extras, die beim Scrollen oben bleiben (z. B. Suchfeld) -->
+    <div id="kopf-extra"></div>
   </header>
 
   <!-- Hier setzt app.js die jeweils gewählte Ansicht ein. -->
@@ -36,7 +38,10 @@
       Sortiment
     </a>
     <a href="#liste" data-tab="liste">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>
+      <span class="tab-symbol">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>
+        <span class="zaehler" id="listen-zaehler" hidden></span>
+      </span>
       Liste
     </a>
     <a href="#einstellungen" data-tab="einstellungen">

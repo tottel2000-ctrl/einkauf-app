@@ -46,7 +46,10 @@ body {
   padding: calc(env(safe-area-inset-top) + 12px) 16px 8px;
   border-bottom: 1px solid var(--linie);
 }
-.kopf h1 { margin: 0; font-size: 28px; font-weight: 700; max-width: 720px; margin-inline: auto; }
+.kopf > * { max-width: 720px; margin-inline: auto; }
+.kopf h1 { margin-top: 0; margin-bottom: 0; font-size: 28px; font-weight: 700; }
+#kopf-extra:empty { display: none; }
+#kopf-extra { margin-top: 10px; }
 
 /* Inhalt: unten Platz lassen, damit nichts unter der Tab-Leiste verschwindet */
 main {
@@ -79,7 +82,71 @@ main {
   font-size: 11px;
 }
 .tabs a.aktiv { color: var(--akzent); }
-.tabs svg { width: 24px; height: 24px; }
+.tabs svg { width: 24px; height: 24px; display: block; }
+.tab-symbol { position: relative; }
+.zaehler {
+  position: absolute;
+  top: -5px; left: 15px;
+  min-width: 18px; height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--akzent);
+  color: var(--grund);
+  font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;
+}
+.zaehler[hidden] { display: none; }
+
+/* ---------- Suchfeld und Filter ---------- */
+/* Schriftgröße 16px: kleiner würde das iPhone beim Antippen hineinzoomen */
+.suchfeld, .eingabe {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+  padding: 9px 12px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.suchfeld:focus, .eingabe:focus { outline: 2px solid var(--akzent); outline-offset: -1px; }
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 10px -16px 0;
+  padding: 0 16px 2px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: 14px;
+  color: var(--text);
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.chip svg { width: 15px; height: 15px; color: #d4a20a; }
+.chip.aktiv { background: var(--akzent); border-color: var(--akzent); color: var(--grund); }
+.chip.aktiv svg { color: inherit; }
+
+/* ---------- Knöpfe ---------- */
+button { cursor: pointer; }
+.knopf, .knopf-breit {
+  font: inherit; font-weight: 600;
+  color: var(--grund);
+  background: var(--akzent);
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+.knopf-breit { display: block; width: 100%; margin-top: 12px; }
+.knopf-breit.gefahr { background: transparent; color: var(--warn-text); border: 1px solid var(--linie); font-weight: 500; }
+button:active { opacity: .7; }
 
 /* ---------- Allgemeine Bausteine ---------- */
 .hinweis { color: var(--text-leise); font-size: 14px; margin: 4px 0 12px; }
@@ -94,29 +161,41 @@ main {
   border-radius: 12px;
   padding: 12px 14px;
 }
-.karte-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.karte-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .produktname { font-weight: 600; }
-.marke {
-  font-size: 11px;
-  color: var(--text-leise);
-  border: 1px solid var(--linie);
-  border-radius: 999px;
-  padding: 1px 7px;
-  white-space: nowrap;
-}
 .packung { color: var(--text-leise); font-size: 14px; margin-top: 2px; }
 
-/* Preiszeilen: Kette | Grundpreis | Preis */
+/* Stern für Favoriten */
+.stern {
+  flex: none;
+  width: 40px; height: 40px;
+  margin: -8px -10px 0 0;
+  display: grid; place-items: center;
+  background: none; border: 0;
+  color: var(--text-leise);
+}
+.stern.aktiv { color: #d4a20a; }
+
+/* Preiszeilen: Kette | Grundpreis | Preis | [+] */
 .preise { list-style: none; margin: 8px 0 0; padding: 0; }
 .preis {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto auto 44px;
   gap: 10px;
-  align-items: baseline;
-  padding: 6px 0;
+  align-items: center;
+  padding: 4px 0;
   border-top: 1px solid var(--linie);
   font-size: 15px;
 }
+.plus {
+  width: 44px; height: 34px;
+  font: inherit; font-size: 20px; font-weight: 600; line-height: 1;
+  color: var(--akzent);
+  background: transparent;
+  border: 1.5px solid var(--akzent);
+  border-radius: 9px;
+}
+.plus.drin { background: var(--akzent); color: var(--grund); font-size: 14px; }
 .kette { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; min-width: 0; }
 .punkt { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .grundpreis { color: var(--text-leise); font-size: 13px; }
@@ -132,6 +211,59 @@ main {
   color: var(--warn-text);
   border-radius: 999px;
   padding: 1px 7px;
+}
+
+/* ---------- Einkaufsliste ---------- */
+.frei {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 16px;
+}
+.frei-zeile { display: flex; gap: 8px; }
+.frei-zeile select { flex: 1; min-width: 0; }
+
+.gruppe {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  padding: 4px 14px;
+  margin-bottom: 12px;
+}
+.gruppe-kopf {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font-size: 17px;
+  margin: 0;
+  padding: 10px 0 8px;
+}
+.eintraege { list-style: none; margin: 0; padding: 0; }
+.eintrag {
+  display: grid;
+  grid-template-columns: 1fr auto 64px;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--linie);
+}
+.eintrag-text { min-width: 0; }
+.eintrag .betrag { text-align: right; }
+.stepper { display: flex; align-items: center; border: 1px solid var(--linie); border-radius: 9px; }
+.stepper button {
+  width: 36px; height: 34px;
+  display: grid; place-items: center;
+  font: inherit; font-size: 20px; line-height: 1;
+  color: var(--akzent);
+  background: none; border: 0;
+}
+.stepper button svg { width: 18px; height: 18px; }
+.menge { min-width: 22px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fussnote { font-size: 12px; color: var(--warn-text); margin: 0 0 8px; }
+.gesamt {
+  display: flex; justify-content: space-between;
+  font-size: 18px; font-weight: 700;
+  padding: 8px 4px;
 }
 
 /* ---------- Einstellungen ---------- */

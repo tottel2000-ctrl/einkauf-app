@@ -2,8 +2,9 @@
 // Aufgabe: Daten laden und je nach Tab (#suche, #liste, #einstellungen)
 // die passende Ansicht in <main id="inhalt"> anzeigen.
 
-import { ladeProdukte } from './daten.js';
+import { ladeProdukte, bereiteVor } from './daten.js';
 import { el } from './dom.js';
+import { beiAenderung, holeListe } from './speicher.js';
 import { zeigeSuche } from './ansichten/suche.js';
 import { zeigeListe } from './ansichten/liste.js';
 import { zeigeEinstellungen } from './ansichten/einstellungen.js';
@@ -14,7 +15,7 @@ const ANSICHTEN = {
   einstellungen: { titel: 'Einstellungen', zeigen: zeigeEinstellungen },
 };
 
-let daten = { meta: {}, produkte: [] };
+let daten = bereiteVor({ meta: {}, produkte: [] });
 let ladeFehler = null;
 
 async function start() {
@@ -26,6 +27,8 @@ async function start() {
   }
   // Wenn ein Tab angetippt wird, ändert sich der Teil hinter "#" in der Adresse.
   window.addEventListener('hashchange', wechsleAnsicht);
+  beiAenderung(aktualisiereZaehler);
+  aktualisiereZaehler();
   wechsleAnsicht();
 }
 
@@ -38,13 +41,23 @@ function wechsleAnsicht() {
     tab.classList.toggle('aktiv', tab.dataset.tab === name);
   }
 
+  const kopfExtra = document.getElementById('kopf-extra');
   const inhalt = document.getElementById('inhalt');
+  kopfExtra.replaceChildren();
   inhalt.replaceChildren();
   if (ladeFehler) {
     inhalt.append(el('p', { class: 'fehler' }, 'Daten konnten nicht geladen werden: ' + ladeFehler.message));
   }
-  ansicht.zeigen(inhalt, daten);
+  ansicht.zeigen(inhalt, daten, kopfExtra);
   window.scrollTo(0, 0);
+}
+
+// Kleine Zahl am Listen-Tab: wie viele Einträge noch offen sind
+function aktualisiereZaehler() {
+  const offen = holeListe().filter((e) => !e.erledigt).length;
+  const zaehler = document.getElementById('listen-zaehler');
+  zaehler.textContent = String(offen);
+  zaehler.hidden = offen === 0;
 }
 
 start();

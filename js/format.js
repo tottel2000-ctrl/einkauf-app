@@ -13,6 +13,16 @@ export function packung(p) {
   return `${zahlFormat.format(p.menge)} ${p.einheit}`;
 }
 
+// Für die Suche: klein, ohne Umlaut-Punkte und Akzente, ß -> ss.
+// "Äpfel Elstar" -> "apfel elstar". So findet "apfel" auch "Äpfel".
+export function suchText(text) {
+  return String(text ?? '')
+    .toLowerCase()
+    .replace(/ß/g, 'ss')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+}
+
 // "2026-11-30" -> "30.11.2026"
 export function datum(iso) {
   if (!iso) return '–';
