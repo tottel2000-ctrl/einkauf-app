@@ -1,0 +1,149 @@
+/* ---------- Farben (hell / dunkel) ----------
+   Alle Farben stehen hier als Variablen. Im Dunkelmodus des iPhones
+   werden automatisch die Werte aus dem @media-Block benutzt. */
+:root {
+  --grund: #f4f5f2;
+  --flaeche: #ffffff;
+  --text: #1d2420;
+  --text-leise: #5f6b64;
+  --linie: #dde2dc;
+  --akzent: #2f7d4f;
+  --warn-grund: #fdf0e1;
+  --warn-text: #9a4b00;
+  --tab-hoehe: 56px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #121513;
+    --flaeche: #1c211e;
+    --text: #e8ece9;
+    --text-leise: #9aa69f;
+    --linie: #2c332f;
+    --akzent: #5fbf86;
+    --warn-grund: #3a2a17;
+    --warn-text: #f0b26b;
+  }
+}
+
+/* ---------- Grundlayout ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--text);
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Kopfzeile: env(safe-area-inset-top) = Platz für Notch/Statusleiste */
+.kopf {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--grund);
+  padding: calc(env(safe-area-inset-top) + 12px) 16px 8px;
+  border-bottom: 1px solid var(--linie);
+}
+.kopf h1 { margin: 0; font-size: 28px; font-weight: 700; max-width: 720px; margin-inline: auto; }
+
+/* Inhalt: unten Platz lassen, damit nichts unter der Tab-Leiste verschwindet */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 16px calc(var(--tab-hoehe) + env(safe-area-inset-bottom) + 24px);
+}
+
+/* ---------- Tab-Leiste ---------- */
+.tabs {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  background: var(--flaeche);
+  border-top: 1px solid var(--linie);
+  padding-bottom: env(safe-area-inset-bottom);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tabs a {
+  flex: 1;
+  height: var(--tab-hoehe);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--text-leise);
+  text-decoration: none;
+  font-size: 11px;
+}
+.tabs a.aktiv { color: var(--akzent); }
+.tabs svg { width: 24px; height: 24px; }
+
+/* ---------- Allgemeine Bausteine ---------- */
+.hinweis { color: var(--text-leise); font-size: 14px; margin: 4px 0 12px; }
+.leer { text-align: center; color: var(--text-leise); padding: 48px 16px; }
+.fehler { background: var(--warn-grund); color: var(--warn-text); border-radius: 12px; padding: 12px 14px; }
+
+/* ---------- Produktkarten ---------- */
+.produkte { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.karte {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.karte-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.produktname { font-weight: 600; }
+.marke {
+  font-size: 11px;
+  color: var(--text-leise);
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+.packung { color: var(--text-leise); font-size: 14px; margin-top: 2px; }
+
+/* Preiszeilen: Kette | Grundpreis | Preis */
+.preise { list-style: none; margin: 8px 0 0; padding: 0; }
+.preis {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-top: 1px solid var(--linie);
+  font-size: 15px;
+}
+.kette { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; min-width: 0; }
+.punkt { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.grundpreis { color: var(--text-leise); font-size: 13px; }
+.betrag { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Abgelaufene Preise: grau + oranges Schild */
+.preis.abgelaufen .betrag,
+.preis.abgelaufen .grundpreis { color: var(--text-leise); font-weight: 400; }
+.status {
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--warn-grund);
+  color: var(--warn-text);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+/* ---------- Einstellungen ---------- */
+.abschnitt { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-leise); margin: 20px 4px 6px; font-weight: 600; }
+.felder {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  margin: 0;
+  padding: 0 14px;
+}
+.feld { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--linie); }
+.feld:first-child { border-top: 0; }
+.feld dt { color: var(--text-leise); }
+.feld dd { margin: 0; text-align: right; }

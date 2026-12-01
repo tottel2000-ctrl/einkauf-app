@@ -1,0 +1,10 @@
+# SCHUTZ: Dieses Repo ist öffentlich. Echte Preisdaten dürfen hier nie landen.
+# Deshalb werden alle JSON-Dateien ignoriert – außer den erfundenen Beispieldaten.
+*.json
+!beispieldaten.json
+
+# Python-/Editor-Reste
+__pycache__/
+.vscode/
+.DS_Store
+Thumbs.db

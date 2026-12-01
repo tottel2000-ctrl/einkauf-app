@@ -1,0 +1,647 @@
+{
+  "meta": {
+    "version": 1,
+    "stand": "2026-11-30",
+    "quelle": "beispiel",
+    "hinweis": "Frei erfundene Beispieldaten – keine echten Preise."
+  },
+  "produkte": [
+    {
+      "id": "bsp-1",
+      "name": "Vollmilch 3,5 %",
+      "kategorie": "Milchprodukte",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 1,
+        "einheit": "l"
+      },
+      "preise": [
+        {
+          "kette": "lidl",
+          "preis_cent": 109,
+          "grundpreis": "1,09 €/l",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "netto",
+          "preis_cent": 109,
+          "grundpreis": "1,09 €/l",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "marktkauf",
+          "preis_cent": 119,
+          "grundpreis": "1,19 €/l",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "aldi",
+          "preis_cent": 109,
+          "grundpreis": "1,09 €/l",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-2",
+      "name": "Butter",
+      "kategorie": "Milchprodukte",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 250,
+        "einheit": "g"
+      },
+      "preise": [
+        {
+          "kette": "lidl",
+          "preis_cent": 199,
+          "grundpreis": "7,96 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "aldi",
+          "preis_cent": 199,
+          "grundpreis": "7,96 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "netto",
+          "preis_cent": 219,
+          "grundpreis": "8,76 €/kg",
+          "status": "abgelaufen",
+          "gemeldet_am": "2026-03-14",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-3",
+      "name": "Gouda jung in Scheiben",
+      "kategorie": "Käse",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 400,
+        "einheit": "g"
+      },
+      "preise": [
+        {
+          "kette": "lidl",
+          "preis_cent": 279,
+          "grundpreis": "6,98 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "marktkauf",
+          "preis_cent": 329,
+          "grundpreis": "8,22 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-4",
+      "name": "Naturjoghurt 3,5 %",
+      "kategorie": "Milchprodukte",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 500,
+        "einheit": "g"
+      },
+      "preise": [
+        {
+          "kette": "aldi",
+          "preis_cent": 69,
+          "grundpreis": "1,38 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "netto",
+          "preis_cent": 75,
+          "grundpreis": "1,50 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-5",
+      "name": "Eier Freilandhaltung",
+      "kategorie": "Eier",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 10,
+        "einheit": "Stück"
+      },
+      "preise": [
+        {
+          "kette": "lidl",
+          "preis_cent": 249,
+          "grundpreis": "0,25 €/Stück",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "aldi",
+          "preis_cent": 249,
+          "grundpreis": "0,25 €/Stück",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "marktkauf",
+          "preis_cent": 289,
+          "grundpreis": "0,29 €/Stück",
+          "status": "abgelaufen",
+          "gemeldet_am": "2026-03-14",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-6",
+      "name": "Bananen",
+      "kategorie": "Obst",
+      "eigenmarke": false,
+      "packung": {
+        "menge": 1,
+        "einheit": "kg"
+      },
+      "preise": [
+        {
+          "kette": "lidl",
+          "preis_cent": 135,
+          "grundpreis": "1,35 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "netto",
+          "preis_cent": 139,
+          "grundpreis": "1,39 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "aldi",
+          "preis_cent": 129,
+          "grundpreis": "1,29 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-7",
+      "name": "Äpfel Elstar",
+      "kategorie": "Obst",
+      "eigenmarke": false,
+      "packung": {
+        "menge": 1,
+        "einheit": "kg"
+      },
+      "preise": [
+        {
+          "kette": "marktkauf",
+          "preis_cent": 249,
+          "grundpreis": "2,49 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "lidl",
+          "preis_cent": 229,
+          "grundpreis": "2,29 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-8",
+      "name": "Kartoffeln festkochend",
+      "kategorie": "Gemüse",
+      "eigenmarke": false,
+      "packung": {
+        "menge": 2.5,
+        "einheit": "kg"
+      },
+      "preise": [
+        {
+          "kette": "aldi",
+          "preis_cent": 299,
+          "grundpreis": "1,20 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "netto",
+          "preis_cent": 279,
+          "grundpreis": "1,12 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-9",
+      "name": "Spaghetti",
+      "kategorie": "Nudeln & Reis",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 500,
+        "einheit": "g"
+      },
+      "preise": [
+        {
+          "kette": "lidl",
+          "preis_cent": 79,
+          "grundpreis": "1,58 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "aldi",
+          "preis_cent": 79,
+          "grundpreis": "1,58 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "netto",
+          "preis_cent": 85,
+          "grundpreis": "1,70 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "marktkauf",
+          "preis_cent": 99,
+          "grundpreis": "1,98 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-10",
+      "name": "Basmati-Reis",
+      "kategorie": "Nudeln & Reis",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 1,
+        "einheit": "kg"
+      },
+      "preise": [
+        {
+          "kette": "lidl",
+          "preis_cent": 249,
+          "grundpreis": "2,49 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-11",
+      "name": "Haferflocken kernig",
+      "kategorie": "Frühstück",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 500,
+        "einheit": "g"
+      },
+      "preise": [
+        {
+          "kette": "aldi",
+          "preis_cent": 59,
+          "grundpreis": "1,18 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "lidl",
+          "preis_cent": 59,
+          "grundpreis": "1,18 €/kg",
+          "status": "abgelaufen",
+          "gemeldet_am": "2026-03-14",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-12",
+      "name": "Toastbrot",
+      "kategorie": "Brot",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 500,
+        "einheit": "g"
+      },
+      "preise": [
+        {
+          "kette": "netto",
+          "preis_cent": 119,
+          "grundpreis": "2,38 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "marktkauf",
+          "preis_cent": 129,
+          "grundpreis": "2,58 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-13",
+      "name": "Kaffee gemahlen",
+      "kategorie": "Kaffee & Tee",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 500,
+        "einheit": "g"
+      },
+      "preise": [
+        {
+          "kette": "lidl",
+          "preis_cent": 549,
+          "grundpreis": "10,98 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "aldi",
+          "preis_cent": 549,
+          "grundpreis": "10,98 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "marktkauf",
+          "preis_cent": 699,
+          "grundpreis": "13,98 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-14",
+      "name": "Mineralwasser still",
+      "kategorie": "Getränke",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 9,
+        "einheit": "l",
+        "text": "6 × 1,5 l"
+      },
+      "preise": [
+        {
+          "kette": "netto",
+          "preis_cent": 114,
+          "grundpreis": "0,13 €/l",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "lidl",
+          "preis_cent": 114,
+          "grundpreis": "0,13 €/l",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-15",
+      "name": "Tomaten passiert",
+      "kategorie": "Konserven",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 500,
+        "einheit": "g"
+      },
+      "preise": [
+        {
+          "kette": "aldi",
+          "preis_cent": 59,
+          "grundpreis": "1,18 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "marktkauf",
+          "preis_cent": 79,
+          "grundpreis": "1,58 €/kg",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-16",
+      "name": "Olivenöl nativ extra",
+      "kategorie": "Öl & Essig",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 750,
+        "einheit": "ml"
+      },
+      "preise": [
+        {
+          "kette": "lidl",
+          "preis_cent": 599,
+          "grundpreis": "7,99 €/l",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "netto",
+          "preis_cent": 649,
+          "grundpreis": "8,65 €/l",
+          "status": "abgelaufen",
+          "gemeldet_am": "2026-03-14",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-17",
+      "name": "Toilettenpapier 3-lagig",
+      "kategorie": "Haushalt",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 10,
+        "einheit": "Rollen"
+      },
+      "preise": [
+        {
+          "kette": "aldi",
+          "preis_cent": 349,
+          "grundpreis": "0,35 €/Stück",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        },
+        {
+          "kette": "lidl",
+          "preis_cent": 349,
+          "grundpreis": "0,35 €/Stück",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "bsp-18",
+      "name": "Spülmittel",
+      "kategorie": "Haushalt",
+      "eigenmarke": true,
+      "packung": {
+        "menge": 500,
+        "einheit": "ml"
+      },
+      "preise": [
+        {
+          "kette": "netto",
+          "preis_cent": 89,
+          "grundpreis": "1,78 €/l",
+          "status": "gueltig",
+          "gemeldet_am": "2026-11-20",
+          "quelle": "beispiel",
+          "abgerufen_am": "2026-11-30",
+          "url": null
+        }
+      ]
+    }
+  ]
+}
