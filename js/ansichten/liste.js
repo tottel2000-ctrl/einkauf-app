@@ -1,16 +1,22 @@
 // Ansicht "Einkaufsliste": nach Kette gruppiert, mit Summe pro Kette.
-// Abhaken im Laden folgt in Etappe 1c.
+// Im Laden: Kreis links (oder den Namen) antippen = abhaken.
 
 import { el } from '../dom.js';
 import { euro, packung } from '../format.js';
 import { KETTEN, kettenName, kettenFarbe } from '../ketten.js';
-import { holeListe, aendereMenge, freienEintragHinzufuegen, listeLeeren } from '../speicher.js';
+import {
+  holeListe, aendereMenge, freienEintragHinzufuegen, listeLeeren,
+  erledigtUmschalten, erledigteEntfernen,
+} from '../speicher.js';
 import { symbol } from '../symbole.js';
+import { mengenRegler } from '../bausteine.js';
 
 export function zeigeListe(ziel, daten) {
   function neuZeichnen() {
+    const scrollPosition = window.scrollY; // beim Abhaken nicht nach oben springen
     ziel.replaceChildren();
     zeigeListe(ziel, daten);
+    window.scrollTo(0, scrollPosition);
   }
 
   ziel.append(freierEintragFormular(neuZeichnen));
@@ -22,7 +28,7 @@ export function zeigeListe(ziel, daten) {
     return;
   }
 
-  // Einträge nach Kette sortieren: Reihenfolge wie in ketten.js, "ohne Kette" zuletzt
+  // Gruppen in der Reihenfolge aus ketten.js, "ohne Kette" zuletzt
   const reihenfolge = [...Object.keys(KETTEN), null];
   let gesamt = 0;
 
@@ -30,16 +36,21 @@ export function zeigeListe(ziel, daten) {
     const gruppe = eintraege.filter((e) => (e.kette ?? null) === kette);
     if (gruppe.length === 0) continue;
 
-    const zeilen = gruppe.map((e) => ({ eintrag: e, preis: aktuellerPreis(e, daten) }));
+    // Offene zuerst, abgehakte ans Ende der Gruppe
+    const sortiert = [...gruppe.filter((e) => !e.erledigt), ...gruppe.filter((e) => e.erledigt)];
+    const zeilen = sortiert.map((e) => ({ eintrag: e, preis: aktuellerPreis(e, daten) }));
     const summe = zeilen.reduce((s, z) => s + (z.preis ? z.preis.preis_cent * z.eintrag.menge : 0), 0);
     const mitAbgelaufenen = zeilen.some((z) => z.preis?.status === 'abgelaufen');
+    const erledigt = gruppe.filter((e) => e.erledigt).length;
     gesamt += summe;
 
     ziel.append(el('section', { class: 'gruppe' },
       el('h2', { class: 'gruppe-kopf' },
         el('span', { class: 'kette' },
           kette && el('span', { class: 'punkt', style: `background:${kettenFarbe(kette)}` }),
-          kette ? kettenName(kette) : 'Ohne Kette'),
+          kette ? kettenName(kette) : 'Ohne Kette',
+          erledigt > 0 && el('span', { class: 'fortschritt' }, `${erledigt}/${gruppe.length}`),
+        ),
         summe > 0 && el('span', { class: 'betrag' }, euro(summe)),
       ),
       el('ul', { class: 'eintraege' }, zeilen.map((z) => eintragZeile(z.eintrag, z.preis, neuZeichnen))),
@@ -47,8 +58,14 @@ export function zeigeListe(ziel, daten) {
     ));
   }
 
+  const anzahlErledigt = eintraege.filter((e) => e.erledigt).length;
   ziel.append(
     el('div', { class: 'gesamt' }, el('span', {}, 'Gesamt'), el('span', { class: 'betrag' }, euro(gesamt))),
+    anzahlErledigt > 0 && el('button', {
+      type: 'button',
+      class: 'knopf-breit',
+      onclick: () => { erledigteEntfernen(); neuZeichnen(); },
+    }, `Erledigte entfernen (${anzahlErledigt})`),
     el('button', {
       type: 'button',
       class: 'knopf-breit gefahr',
@@ -72,26 +89,30 @@ function aktuellerPreis(eintrag, daten) {
 function eintragZeile(eintrag, preis, neuZeichnen) {
   const abgelaufen = preis?.status === 'abgelaufen';
   const details = [packung(eintrag.packung), preis && `je ${euro(preis.preis_cent)}`].filter(Boolean).join(' · ');
+  const umschalten = () => { erledigtUmschalten(eintrag.id); neuZeichnen(); };
 
-  return el('li', { class: 'eintrag' },
-    el('div', { class: 'eintrag-text' },
+  return el('li', { class: eintrag.erledigt ? 'eintrag erledigt' : 'eintrag' },
+    el('button', {
+      type: 'button',
+      class: 'haken',
+      'aria-pressed': String(eintrag.erledigt),
+      'aria-label': eintrag.erledigt ? `${eintrag.name}: wieder offen` : `${eintrag.name} abhaken`,
+      onclick: umschalten,
+    }, symbol('haken')),
+    el('div', { class: 'eintrag-text', onclick: umschalten },
       el('div', { class: 'produktname' }, eintrag.name),
       (details || abgelaufen) && el('div', { class: 'packung' },
         details, abgelaufen && ' ', abgelaufen && el('span', { class: 'status' }, 'abgelaufen')),
     ),
-    el('div', { class: 'stepper' },
-      el('button', {
-        type: 'button',
-        'aria-label': eintrag.menge === 1 ? `${eintrag.name} entfernen` : 'Menge verringern',
-        onclick: () => { aendereMenge(eintrag.id, -1); neuZeichnen(); },
-      }, eintrag.menge === 1 ? symbol('muell') : '−'),
-      el('span', { class: 'menge', 'aria-label': `Menge ${eintrag.menge}` }, String(eintrag.menge)),
-      el('button', {
-        type: 'button',
-        'aria-label': 'Menge erhöhen',
-        onclick: () => { aendereMenge(eintrag.id, 1); neuZeichnen(); },
-      }, '+'),
-    ),
+    // Abgehakt: nur noch die Menge anzeigen, kein Regler (weniger Fehlbedienung)
+    eintrag.erledigt
+      ? el('span', { class: 'menge-fest' }, `${eintrag.menge}×`)
+      : mengenRegler({
+          menge: eintrag.menge,
+          name: eintrag.name,
+          weniger: () => { aendereMenge(eintrag.id, -1); neuZeichnen(); },
+          mehr: () => { aendereMenge(eintrag.id, 1); neuZeichnen(); },
+        }),
     el('span', { class: 'betrag' }, preis ? euro(preis.preis_cent * eintrag.menge) : ''),
   );
 }

@@ -176,17 +176,20 @@ button:active { opacity: .7; }
 }
 .stern.aktiv { color: #d4a20a; }
 
-/* Preiszeilen: Kette | Grundpreis | Preis | [+] */
+/* Preiszeilen: Kette (+ Grundpreis darunter) | Preis | [+] oder [− 2 +] */
 .preise { list-style: none; margin: 8px 0 0; padding: 0; }
 .preis {
   display: grid;
-  grid-template-columns: 1fr auto auto 44px;
+  grid-template-columns: 1fr auto auto;
   gap: 10px;
   align-items: center;
-  padding: 4px 0;
+  min-height: 48px;
+  padding: 5px 0;
   border-top: 1px solid var(--linie);
   font-size: 15px;
 }
+.kette-spalte { display: flex; flex-direction: column; min-width: 0; }
+.kette-spalte .grundpreis { padding-left: 17px; }
 .plus {
   width: 44px; height: 34px;
   font: inherit; font-size: 20px; font-weight: 600; line-height: 1;
@@ -195,7 +198,8 @@ button:active { opacity: .7; }
   border: 1.5px solid var(--akzent);
   border-radius: 9px;
 }
-.plus.drin { background: var(--akzent); color: var(--grund); font-size: 14px; }
+/* Im Sortiment: Regler grün umrandet = steht auf der Liste */
+.preis .stepper { border-color: var(--akzent); background: color-mix(in srgb, var(--akzent) 10%, transparent); }
 .kette { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; min-width: 0; }
 .punkt { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .grundpreis { color: var(--text-leise); font-size: 13px; }
@@ -211,6 +215,8 @@ button:active { opacity: .7; }
   color: var(--warn-text);
   border-radius: 999px;
   padding: 1px 7px;
+  display: inline-block;
+  white-space: nowrap;
 }
 
 /* ---------- Einkaufsliste ---------- */
@@ -241,24 +247,44 @@ button:active { opacity: .7; }
 .eintraege { list-style: none; margin: 0; padding: 0; }
 .eintrag {
   display: grid;
-  grid-template-columns: 1fr auto 64px;
-  gap: 10px;
+  grid-template-columns: 30px 1fr auto 60px;
+  gap: 8px;
   align-items: center;
   padding: 8px 0;
   border-top: 1px solid var(--linie);
 }
-.eintrag-text { min-width: 0; }
+.eintrag-text { min-width: 0; cursor: pointer; overflow-wrap: break-word; }
 .eintrag .betrag { text-align: right; }
+
+/* Kreis zum Abhaken */
+.haken {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  padding: 0;
+  border: 2px solid var(--linie);
+  border-radius: 50%;
+  background: none;
+  color: transparent;
+}
+.haken svg { width: 18px; height: 18px; }
+.erledigt .haken { background: var(--akzent); border-color: var(--akzent); color: var(--grund); }
+.erledigt .produktname { text-decoration: line-through; font-weight: 400; }
+.erledigt .produktname, .erledigt .packung, .erledigt .betrag, .erledigt .menge-fest { color: var(--text-leise); }
+.menge-fest { min-width: 40px; text-align: center; font-variant-numeric: tabular-nums; }
+.fortschritt { font-size: 13px; font-weight: 500; color: var(--text-leise); }
+
+/* Mengenregler [−] 2 [+] */
 .stepper { display: flex; align-items: center; border: 1px solid var(--linie); border-radius: 9px; }
 .stepper button {
-  width: 36px; height: 34px;
+  width: 32px; height: 34px;
   display: grid; place-items: center;
+  padding: 0;
   font: inherit; font-size: 20px; line-height: 1;
   color: var(--akzent);
   background: none; border: 0;
 }
-.stepper button svg { width: 18px; height: 18px; }
-.menge { min-width: 22px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stepper button svg { width: 17px; height: 17px; }
+.menge { min-width: 20px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 .fussnote { font-size: 12px; color: var(--warn-text); margin: 0 0 8px; }
 .gesamt {
   display: flex; justify-content: space-between;

@@ -30,6 +30,30 @@ async function start() {
   beiAenderung(aktualisiereZaehler);
   aktualisiereZaehler();
   wechsleAnsicht();
+  starteServiceWorker();
+}
+
+// Service Worker anmelden (macht die App offline-fähig, siehe sw.js)
+async function starteServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+
+  // Wurde eine neue Version übernommen, die App einmal neu laden.
+  // (Nicht beim allerersten Start – da gab es noch keine alte Version.)
+  const hatteVersion = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hatteVersion) location.reload();
+  });
+
+  try {
+    // updateViaCache: 'none' = beim Prüfen auf Updates nie eine alte Kopie verwenden
+    const registrierung = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+    // Wenn die App aus dem Hintergrund zurückkommt: nach neuer Version sehen
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') registrierung.update().catch(() => {});
+    });
+  } catch (fehler) {
+    console.warn('Service Worker konnte nicht angemeldet werden', fehler);
+  }
 }
 
 function wechsleAnsicht() {

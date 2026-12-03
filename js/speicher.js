@@ -48,15 +48,17 @@ const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(
 
 export const holeListe = () => liste;
 
-export function mengeInListe(produktId, kette) {
-  return liste.find((e) => e.produktId === produktId && e.kette === kette)?.menge ?? 0;
+// Der Listeneintrag für ein Produkt bei einer Kette (oder undefined)
+export function eintragFuer(produktId, kette) {
+  return liste.find((e) => e.produktId === produktId && e.kette === kette);
 }
 
 // Produkt bei einer bestimmten Kette hinzufügen (oder Menge +1, wenn schon drauf)
 export function hinzufuegen(produkt, preis) {
-  const vorhanden = liste.find((e) => e.produktId === produkt.id && e.kette === preis.kette);
+  const vorhanden = eintragFuer(produkt.id, preis.kette);
   if (vorhanden) {
     vorhanden.menge += 1;
+    vorhanden.erledigt = false; // wieder hinzugefügt = wieder offen
   } else {
     liste.push({
       id: neueId(),
@@ -85,6 +87,19 @@ export function aendereMenge(eintragId, differenz) {
   if (!eintrag) return;
   eintrag.menge += differenz;
   if (eintrag.menge <= 0) liste = liste.filter((e) => e !== eintrag);
+  listeGeaendert();
+}
+
+// Im Laden abhaken (und wieder rückgängig machen)
+export function erledigtUmschalten(eintragId) {
+  const eintrag = liste.find((e) => e.id === eintragId);
+  if (!eintrag) return;
+  eintrag.erledigt = !eintrag.erledigt;
+  listeGeaendert();
+}
+
+export function erledigteEntfernen() {
+  liste = liste.filter((e) => !e.erledigt);
   listeGeaendert();
 }
 

@@ -3,8 +3,9 @@
 import { el } from '../dom.js';
 import { euro, packung, suchText } from '../format.js';
 import { KETTEN, kettenName, kettenFarbe } from '../ketten.js';
-import { hinzufuegen, mengeInListe, istFavorit, favoritUmschalten } from '../speicher.js';
+import { hinzufuegen, eintragFuer, aendereMenge, istFavorit, favoritUmschalten } from '../speicher.js';
 import { symbol } from '../symbole.js';
+import { mengenRegler } from '../bausteine.js';
 
 // Wie viele Treffer auf einmal gezeigt werden (später sind es tausende Produkte)
 const SEITE = 50;
@@ -131,25 +132,36 @@ function produktKarte(produkt) {
   return karte;
 }
 
-// Eine Zeile je Kette: Kette | Grundpreis | Preis | [+]
+// Eine Zeile je Kette:  Kette (darunter Grundpreis) | Preis | [+] oder [− 2 +]
 function preisZeile(produkt, preis, neuZeichnen) {
   const abgelaufen = preis.status === 'abgelaufen';
-  const menge = mengeInListe(produkt.id, preis.kette);
+  const eintrag = eintragFuer(produkt.id, preis.kette);
+  const ketteText = kettenName(preis.kette);
+
+  const bedienung = eintrag
+    ? mengenRegler({
+        menge: eintrag.menge,
+        name: `${produkt.name} bei ${ketteText}`,
+        weniger: () => { aendereMenge(eintrag.id, -1); neuZeichnen(); },
+        mehr: () => { aendereMenge(eintrag.id, 1); neuZeichnen(); },
+      })
+    : el('button', {
+        type: 'button',
+        class: 'plus',
+        'aria-label': `${produkt.name} bei ${ketteText} zur Liste hinzufügen`,
+        onclick: () => { hinzufuegen(produkt, preis); neuZeichnen(); },
+      }, '+');
 
   return el('li', { class: abgelaufen ? 'preis abgelaufen' : 'preis' },
-    el('span', { class: 'kette' },
-      el('span', { class: 'punkt', style: `background:${kettenFarbe(preis.kette)}` }),
-      kettenName(preis.kette),
-      abgelaufen && el('span', { class: 'status' }, 'abgelaufen'),
+    el('div', { class: 'kette-spalte' },
+      el('span', { class: 'kette' },
+        el('span', { class: 'punkt', style: `background:${kettenFarbe(preis.kette)}` }),
+        ketteText,
+        abgelaufen && el('span', { class: 'status' }, 'abgelaufen'),
+      ),
+      preis.grundpreis && el('span', { class: 'grundpreis' }, preis.grundpreis),
     ),
-    el('span', { class: 'grundpreis' }, preis.grundpreis ?? ''),
     el('span', { class: 'betrag' }, euro(preis.preis_cent)),
-    el('button', {
-      type: 'button',
-      class: menge ? 'plus drin' : 'plus',
-      'aria-label': `${produkt.name} bei ${kettenName(preis.kette)} zur Liste hinzufügen` +
-        (menge ? ` (schon ${menge} auf der Liste)` : ''),
-      onclick: () => { hinzufuegen(produkt, preis); neuZeichnen(); },
-    }, menge ? `${menge}×` : '+'),
+    bedienung,
   );
 }
