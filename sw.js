@@ -25,6 +25,7 @@ const DATEIEN = [
   'js/dom.js',
   'js/format.js',
   'js/ketten.js',
+  'js/preise.js',
   'js/speicher.js',
   'js/symbole.js',
   'js/ansichten/einstellungen.js',

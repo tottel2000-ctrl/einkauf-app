@@ -10,6 +10,7 @@ import {
 } from '../speicher.js';
 import { symbol } from '../symbole.js';
 import { mengenRegler } from '../bausteine.js';
+import { aktivesAngebot, effektiverPreis, bisText } from '../preise.js';
 
 export function zeigeListe(ziel, daten) {
   function neuZeichnen() {
@@ -39,8 +40,8 @@ export function zeigeListe(ziel, daten) {
     // Offene zuerst, abgehakte ans Ende der Gruppe
     const sortiert = [...gruppe.filter((e) => !e.erledigt), ...gruppe.filter((e) => e.erledigt)];
     const zeilen = sortiert.map((e) => ({ eintrag: e, preis: aktuellerPreis(e, daten) }));
-    const summe = zeilen.reduce((s, z) => s + (z.preis ? z.preis.preis_cent * z.eintrag.menge : 0), 0);
-    const mitAbgelaufenen = zeilen.some((z) => z.preis?.status === 'abgelaufen');
+    const summe = zeilen.reduce((s, z) => s + (effektiverPreis(z.preis) ?? 0) * z.eintrag.menge, 0);
+    const mitAbgelaufenen = zeilen.some((z) => z.preis?.status === 'abgelaufen' && !aktivesAngebot(z.preis));
     const erledigt = gruppe.filter((e) => e.erledigt).length;
     gesamt += summe;
 
@@ -87,9 +88,15 @@ function aktuellerPreis(eintrag, daten) {
 }
 
 function eintragZeile(eintrag, preis, neuZeichnen) {
-  const abgelaufen = preis?.status === 'abgelaufen';
-  const details = [packung(eintrag.packung), preis && `je ${euro(preis.preis_cent)}`].filter(Boolean).join(' · ');
+  const angebot = aktivesAngebot(preis);
+  const abgelaufen = preis?.status === 'abgelaufen' && !angebot;
+  const einzel = effektiverPreis(preis);
+  const details = [packung(eintrag.packung), einzel != null && `je ${euro(einzel)}`].filter(Boolean).join(' · ');
   const umschalten = () => { erledigtUmschalten(eintrag.id); neuZeichnen(); };
+  const schilder = [
+    angebot && el('span', { class: 'angebot-schild' }, `Angebot ${bisText(angebot)}`),
+    abgelaufen && el('span', { class: 'status' }, 'abgelaufen'),
+  ].filter(Boolean);
 
   return el('li', { class: eintrag.erledigt ? 'eintrag erledigt' : 'eintrag' },
     el('button', {
@@ -101,8 +108,8 @@ function eintragZeile(eintrag, preis, neuZeichnen) {
     }, symbol('haken')),
     el('div', { class: 'eintrag-text', onclick: umschalten },
       el('div', { class: 'produktname' }, eintrag.name),
-      (details || abgelaufen) && el('div', { class: 'packung' },
-        details, abgelaufen && ' ', abgelaufen && el('span', { class: 'status' }, 'abgelaufen')),
+      details && el('div', { class: 'packung' }, details),
+      schilder.length > 0 && el('div', { class: 'schilder' }, schilder),
     ),
     // Abgehakt: nur noch die Menge anzeigen, kein Regler (weniger Fehlbedienung)
     eintrag.erledigt
@@ -113,7 +120,7 @@ function eintragZeile(eintrag, preis, neuZeichnen) {
           weniger: () => { aendereMenge(eintrag.id, -1); neuZeichnen(); },
           mehr: () => { aendereMenge(eintrag.id, 1); neuZeichnen(); },
         }),
-    el('span', { class: 'betrag' }, preis ? euro(preis.preis_cent * eintrag.menge) : ''),
+    el('span', { class: angebot ? 'betrag angebot' : 'betrag' }, einzel != null ? euro(einzel * eintrag.menge) : ''),
   );
 }
 

@@ -10,6 +10,8 @@
   --akzent: #2f7d4f;
   --warn-grund: #fdf0e1;
   --warn-text: #9a4b00;
+  --angebot: #c62828;
+  --angebot-grund: #fde8e8;
   --tab-hoehe: 56px;
   color-scheme: light dark;
 }
@@ -23,6 +25,8 @@
     --akzent: #5fbf86;
     --warn-grund: #3a2a17;
     --warn-text: #f0b26b;
+    --angebot: #ff7b72;
+    --angebot-grund: #3d1c1c;
   }
 }
 
@@ -218,6 +222,22 @@ button:active { opacity: .7; }
   display: inline-block;
   white-space: nowrap;
 }
+
+/* ---------- Angebote: rotes Schild, roter Preis, alter Preis durchgestrichen ---------- */
+.angebot-schild {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--angebot-grund);
+  color: var(--angebot);
+  border-radius: 999px;
+  padding: 1px 7px;
+  display: inline-block;
+  white-space: nowrap;
+}
+.betrag-spalte { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.betrag.angebot, .im-angebot .betrag { color: var(--angebot); }
+.streichpreis { font-size: 12px; color: var(--text-leise); text-decoration: line-through; }
+.schilder { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
 
 /* ---------- Einkaufsliste ---------- */
 .frei {

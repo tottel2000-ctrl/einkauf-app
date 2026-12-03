@@ -6,12 +6,16 @@ import { KETTEN, kettenName, kettenFarbe } from '../ketten.js';
 import { hinzufuegen, eintragFuer, aendereMenge, istFavorit, favoritUmschalten } from '../speicher.js';
 import { symbol } from '../symbole.js';
 import { mengenRegler } from '../bausteine.js';
+import { aktivesAngebot, effektiverPreis, bisText } from '../preise.js';
 
 // Wie viele Treffer auf einmal gezeigt werden (später sind es tausende Produkte)
 const SEITE = 50;
 
 // Der Suchzustand bleibt erhalten, wenn du zwischen den Tabs wechselst.
-const zustand = { text: '', kette: 'alle', nurFavoriten: false, anzahl: SEITE };
+const zustand = { text: '', kette: 'alle', nurFavoriten: false, nurAngebote: false, anzahl: SEITE };
+
+// Gehört dieser Preis zur gewählten Kette (oder ist "Alle" gewählt)?
+const passtZurKette = (preis) => zustand.kette === 'alle' || preis.kette === zustand.kette;
 
 export function zeigeSuche(ziel, daten, kopfExtra) {
   // --- Suchfeld und Filter (oben im Kopf, bleiben beim Scrollen sichtbar) ---
@@ -59,6 +63,7 @@ export function zeigeSuche(ziel, daten, kopfExtra) {
         chip([el('span', { class: 'punkt', style: `background:${kette.farbe}` }), kette.name],
           zustand.kette === id,
           () => { zustand.kette = zustand.kette === id ? 'alle' : id; })),
+      chip('Angebote', zustand.nurAngebote, () => { zustand.nurAngebote = !zustand.nurAngebote; }),
       chip([symbol('stern', true), 'Favoriten'], zustand.nurFavoriten,
         () => { zustand.nurFavoriten = !zustand.nurFavoriten; }),
     );
@@ -68,7 +73,8 @@ export function zeigeSuche(ziel, daten, kopfExtra) {
     const woerter = suchText(zustand.text).split(/\s+/).filter(Boolean);
     const treffer = daten.produkte.filter((p) =>
       (!zustand.nurFavoriten || istFavorit(p.id)) &&
-      (zustand.kette === 'alle' || p.preise.some((pr) => pr.kette === zustand.kette)) &&
+      p.preise.some((pr) => passtZurKette(pr) && effektiverPreis(pr) != null) &&
+      (!zustand.nurAngebote || p.preise.some((pr) => passtZurKette(pr) && aktivesAngebot(pr))) &&
       woerter.every((w) => p._suche.includes(w)));
 
     const sichtbar = treffer.slice(0, zustand.anzahl);
@@ -97,6 +103,7 @@ function trefferText(anzahl, gesamt) {
 }
 
 function leerText() {
+  if (zustand.nurAngebote && !zustand.text) return 'Gerade keine Angebote für diese Auswahl.';
   if (zustand.nurFavoriten && !zustand.text) {
     return 'Noch keine Favoriten. Tippe bei einem Produkt auf den Stern.';
   }
@@ -106,8 +113,8 @@ function leerText() {
 // Eine Produktkarte. Nach einer Änderung (Stern, +) wird nur diese Karte neu gezeichnet.
 function produktKarte(produkt) {
   const preise = produkt.preise
-    .filter((pr) => zustand.kette === 'alle' || pr.kette === zustand.kette)
-    .sort((a, b) => a.preis_cent - b.preis_cent); // günstigster zuerst
+    .filter((pr) => passtZurKette(pr) && effektiverPreis(pr) != null)
+    .sort((a, b) => effektiverPreis(a) - effektiverPreis(b)); // günstigster zuerst (mit Angeboten)
   const favorit = istFavorit(produkt.id);
   const details = [packung(produkt.packung), produkt.eigenmarke && 'Eigenmarke'].filter(Boolean).join(' · ');
 
@@ -152,16 +159,24 @@ function preisZeile(produkt, preis, neuZeichnen) {
         onclick: () => { hinzufuegen(produkt, preis); neuZeichnen(); },
       }, '+');
 
-  return el('li', { class: abgelaufen ? 'preis abgelaufen' : 'preis' },
+  const angebot = aktivesAngebot(preis);
+  const grundpreis = angebot?.grundpreis ?? preis.grundpreis;
+  const klassen = ['preis', abgelaufen && 'abgelaufen', angebot && 'im-angebot'].filter(Boolean).join(' ');
+
+  return el('li', { class: klassen },
     el('div', { class: 'kette-spalte' },
       el('span', { class: 'kette' },
         el('span', { class: 'punkt', style: `background:${kettenFarbe(preis.kette)}` }),
         ketteText,
-        abgelaufen && el('span', { class: 'status' }, 'abgelaufen'),
+        angebot && el('span', { class: 'angebot-schild' }, bisText(angebot)),
+        abgelaufen && !angebot && el('span', { class: 'status' }, 'abgelaufen'),
       ),
-      preis.grundpreis && el('span', { class: 'grundpreis' }, preis.grundpreis),
+      grundpreis && el('span', { class: 'grundpreis' }, grundpreis),
     ),
-    el('span', { class: 'betrag' }, euro(preis.preis_cent)),
+    el('span', { class: 'betrag-spalte' },
+      el('span', { class: 'betrag' }, euro(effektiverPreis(preis))),
+      angebot && preis.preis_cent != null && el('span', { class: 'streichpreis' }, euro(preis.preis_cent)),
+    ),
     bedienung,
   );
 }

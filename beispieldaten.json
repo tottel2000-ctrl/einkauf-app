@@ -76,7 +76,14 @@
           "gemeldet_am": "2026-11-20",
           "quelle": "beispiel",
           "abgerufen_am": "2026-11-30",
-          "url": null
+          "url": null,
+          "angebot": {
+            "preis_cent": 159,
+            "grundpreis": "6,36 €/kg",
+            "von": "2026-11-30",
+            "bis": "2026-12-31",
+            "quelle": "beispiel"
+          }
         },
         {
           "kette": "aldi",
@@ -234,7 +241,14 @@
           "gemeldet_am": "2026-11-20",
           "quelle": "beispiel",
           "abgerufen_am": "2026-11-30",
-          "url": null
+          "url": null,
+          "angebot": {
+            "preis_cent": 99,
+            "grundpreis": "0,99 €/kg",
+            "von": "2026-11-16",
+            "bis": "2026-11-21",
+            "quelle": "beispiel"
+          }
         },
         {
           "kette": "aldi",
@@ -350,7 +364,14 @@
           "gemeldet_am": "2026-11-20",
           "quelle": "beispiel",
           "abgerufen_am": "2026-11-30",
-          "url": null
+          "url": null,
+          "angebot": {
+            "preis_cent": 59,
+            "grundpreis": "1,18 €/kg",
+            "von": "2026-11-30",
+            "bis": "2026-12-31",
+            "quelle": "beispiel"
+          }
         },
         {
           "kette": "marktkauf",
@@ -478,7 +499,14 @@
           "gemeldet_am": "2026-11-20",
           "quelle": "beispiel",
           "abgerufen_am": "2026-11-30",
-          "url": null
+          "url": null,
+          "angebot": {
+            "preis_cent": 449,
+            "grundpreis": "8,98 €/kg",
+            "von": "2026-11-30",
+            "bis": "2026-12-31",
+            "quelle": "beispiel"
+          }
         },
         {
           "kette": "marktkauf",
