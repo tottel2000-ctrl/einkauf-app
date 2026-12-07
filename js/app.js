@@ -2,7 +2,8 @@
 // Aufgabe: Daten laden und je nach Tab (#suche, #liste, #einstellungen)
 // die passende Ansicht in <main id="inhalt"> anzeigen.
 
-import { ladeProdukte, bereiteVor } from './daten.js';
+import { ladeLokal, aktuelleDaten, aktualisiereDaten, beiNeuenDaten } from './daten.js';
+import { starteAbgleich } from './beobachtet.js';
 import { el } from './dom.js';
 import { beiAenderung, holeListe } from './speicher.js';
 import { zeigeSuche } from './ansichten/suche.js';
@@ -15,22 +16,51 @@ const ANSICHTEN = {
   einstellungen: { titel: 'Einstellungen', zeigen: zeigeEinstellungen },
 };
 
-let daten = bereiteVor({ meta: {}, produkte: [] });
+let daten = aktuelleDaten();
 let ladeFehler = null;
 
 async function start() {
   try {
-    daten = await ladeProdukte();
+    daten = await ladeLokal(); // vom Gerät – geht auch offline
   } catch (fehler) {
     ladeFehler = fehler;
     console.error(fehler);
   }
   // Wenn ein Tab angetippt wird, ändert sich der Teil hinter "#" in der Adresse.
-  window.addEventListener('hashchange', wechsleAnsicht);
+  window.addEventListener('hashchange', () => wechsleAnsicht());
   beiAenderung(aktualisiereZaehler);
   aktualisiereZaehler();
   wechsleAnsicht();
   starteServiceWorker();
+
+  // Neue Preisdaten von GitHub: übernehmen und die aktuelle Ansicht neu zeichnen
+  beiNeuenDaten((neu) => {
+    daten = neu;
+    ladeFehler = null;
+    neuZeichnen();
+  });
+  pruefeDaten();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') pruefeDaten();
+  });
+  starteAbgleich(); // Liste/Favoriten an das private Repo melden
+}
+
+// Im Hintergrund nach neuen Preisdaten fragen (höchstens einmal pro Stunde).
+// Fehler zeigt die Seite "Einstellungen" an.
+function pruefeDaten() {
+  aktualisiereDaten().catch((fehler) => console.warn('Preisdaten:', fehler.message));
+}
+
+// Nach neuen Daten neu zeichnen – aber nicht mitten im Tippen (sonst
+// verschwindet die Tastatur), sondern erst wenn das Eingabefeld verlassen wird.
+function neuZeichnen() {
+  const fokus = document.activeElement;
+  if (fokus?.matches('input, select, textarea')) {
+    fokus.addEventListener('blur', () => setTimeout(neuZeichnen), { once: true });
+    return;
+  }
+  wechsleAnsicht({ scrollBehalten: true });
 }
 
 // Service Worker anmelden (macht die App offline-fähig, siehe sw.js)
@@ -56,7 +86,8 @@ async function starteServiceWorker() {
   }
 }
 
-function wechsleAnsicht() {
+function wechsleAnsicht({ scrollBehalten = false } = {}) {
+  const scrollPosition = window.scrollY;
   const name = location.hash.slice(1) || 'suche';
   const ansicht = ANSICHTEN[name] ?? ANSICHTEN.suche;
 
@@ -73,7 +104,7 @@ function wechsleAnsicht() {
     inhalt.append(el('p', { class: 'fehler' }, 'Daten konnten nicht geladen werden: ' + ladeFehler.message));
   }
   ansicht.zeigen(inhalt, daten, kopfExtra);
-  window.scrollTo(0, 0);
+  window.scrollTo(0, scrollBehalten ? scrollPosition : 0);
 }
 
 // Kleine Zahl am Listen-Tab: wie viele Einträge noch offen sind

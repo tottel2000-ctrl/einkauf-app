@@ -222,6 +222,8 @@ button:active { opacity: .7; }
   display: inline-block;
   white-space: nowrap;
 }
+/* "älter": Preis wurde länger nicht bestätigt, gilt aber wohl noch – grau statt orange */
+.status.alt { background: color-mix(in srgb, var(--text-leise) 16%, transparent); color: var(--text-leise); }
 
 /* ---------- Angebote: rotes Schild, roter Preis, alter Preis durchgestrichen ---------- */
 .angebot-schild {

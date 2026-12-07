@@ -96,6 +96,7 @@ function eintragZeile(eintrag, preis, neuZeichnen) {
   const schilder = [
     angebot && el('span', { class: 'angebot-schild' }, `Angebot ${bisText(angebot)}`),
     abgelaufen && el('span', { class: 'status' }, 'abgelaufen'),
+    preis?.status === 'alt' && !angebot && el('span', { class: 'status alt' }, 'älter'),
   ].filter(Boolean);
 
   return el('li', { class: eintrag.erledigt ? 'eintrag erledigt' : 'eintrag' },

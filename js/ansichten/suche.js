@@ -82,7 +82,8 @@ export function zeigeSuche(ziel, daten, kopfExtra) {
 
     // Ein div mit el() bauen: el() lässt leere Teile (false) einfach weg
     ergebnisse.replaceChildren(el('div', {},
-      el('p', { class: 'hinweis' }, trefferText(treffer.length, daten.produkte.length)),
+      el('p', { class: 'hinweis' }, trefferText(treffer.length, daten.produkte.length),
+        daten.herkunft?.art === 'beispiel' && ' – Beispieldaten. Für echte Preise den Token in den Einstellungen eintragen.'),
       treffer.length === 0 && el('p', { class: 'leer' }, leerText()),
       el('ul', { class: 'produkte' }, sichtbar.map(produktKarte)),
       rest > 0 && el('button', {
@@ -98,8 +99,9 @@ export function zeigeSuche(ziel, daten, kopfExtra) {
 }
 
 function trefferText(anzahl, gesamt) {
-  if (anzahl === gesamt) return `${gesamt} Produkte`;
-  return `${anzahl} von ${gesamt} Produkten`;
+  const zahl = (n) => n.toLocaleString('de-DE'); // 31524 -> 31.524
+  if (anzahl === gesamt) return `${zahl(gesamt)} Produkte`;
+  return `${zahl(anzahl)} von ${zahl(gesamt)} Produkten`;
 }
 
 function leerText() {
@@ -170,6 +172,7 @@ function preisZeile(produkt, preis, neuZeichnen) {
         ketteText,
         angebot && el('span', { class: 'angebot-schild' }, bisText(angebot)),
         abgelaufen && !angebot && el('span', { class: 'status' }, 'abgelaufen'),
+        preis.status === 'alt' && !angebot && el('span', { class: 'status alt' }, 'älter'),
       ),
       grundpreis && el('span', { class: 'grundpreis' }, grundpreis),
     ),

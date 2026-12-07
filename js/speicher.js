@@ -113,9 +113,11 @@ export function listeLeeren() {
 // ---------- Favoriten ----------
 
 export const istFavorit = (produktId) => favoriten.has(produktId);
+export const holeFavoriten = () => [...favoriten];
 
 export function favoritUmschalten(produktId) {
   if (favoriten.has(produktId)) favoriten.delete(produktId);
   else favoriten.add(produktId);
   schreiben(SCHLUESSEL_FAVORITEN, [...favoriten]);
+  for (const funktion of beobachter) funktion();
 }
