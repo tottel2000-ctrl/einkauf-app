@@ -8,7 +8,7 @@
 //    wird die Datei geladen (sie ist mehrere MB groß) und gespeichert.
 
 import { suchText } from './format.js';
-import { holeToken, dateiInfo, dateiText, GithubFehler } from './github.js';
+import { holeToken, dateiInfo, dateiText, repoSichtbar, GithubFehler } from './github.js';
 import { lies, schreib } from './geraetespeicher.js';
 
 const PFAD = 'daten/produkte.json';
@@ -78,7 +78,13 @@ async function pruefen(erzwingen) {
   if (!erzwingen && Date.now() - zuletztGeprueft() < PRUEF_ABSTAND_MS) return 'uebersprungen';
 
   const info = await dateiInfo(PFAD);
-  if (!info) throw new GithubFehler('fehlt', 'Im Repo gibt es noch keine daten/produkte.json.');
+  if (!info) {
+    if (!(await repoSichtbar())) {
+      throw new GithubFehler('fehlt', 'Der Token hat keinen Zugriff auf „einkauf-daten“. ' +
+        'Auf github.com beim Token „Only select repositories“ → einkauf-daten und „Contents: Read and write“ einstellen.');
+    }
+    throw new GithubFehler('fehlt', 'Im Repo gibt es noch keine daten/produkte.json.');
+  }
   localStorage.setItem(SCHLUESSEL_GEPRUEFT, String(Date.now()));
   if (info.sha === aktuell.herkunft.sha) return 'aktuell';
 

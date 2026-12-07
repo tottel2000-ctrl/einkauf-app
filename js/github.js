@@ -73,6 +73,18 @@ export async function dateiInfo(pfad) {
   }
 }
 
+// Darf der Token überhaupt ins Repo schauen? (GitHub sagt bei fehlendem Zugriff
+// auf ein privates Repo absichtlich nur "nicht gefunden" – das unterscheiden wir hier.)
+export async function repoSichtbar() {
+  try {
+    await anfrage('');
+    return true;
+  } catch (fehler) {
+    if (fehler.art === 'fehlt') return false;
+    throw fehler;
+  }
+}
+
 // Inhalt einer Datei als Text (auch große Dateien bis 100 MB)
 export async function dateiText(pfad) {
   return (await anfrage(pfad, { accept: 'application/vnd.github.raw+json' })).text();
