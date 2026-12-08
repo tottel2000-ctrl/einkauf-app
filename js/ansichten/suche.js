@@ -6,7 +6,9 @@ import { KETTEN, kettenName, kettenFarbe } from '../ketten.js';
 import { hinzufuegen, eintragFuer, aendereMenge, istFavorit, favoritUmschalten } from '../speicher.js';
 import { symbol } from '../symbole.js';
 import { mengenRegler } from '../bausteine.js';
-import { aktivesAngebot, effektiverPreis, bisText } from '../preise.js';
+import {
+  aktivesAngebot, kommendesAngebot, anzeigePreis, streichPreis, appHinweis, bisText, abText,
+} from '../preise.js';
 
 // Wie viele Treffer auf einmal gezeigt werden (später sind es tausende Produkte)
 const SEITE = 50;
@@ -73,8 +75,9 @@ export function zeigeSuche(ziel, daten, kopfExtra) {
     const woerter = suchText(zustand.text).split(/\s+/).filter(Boolean);
     const treffer = daten.produkte.filter((p) =>
       (!zustand.nurFavoriten || istFavorit(p.id)) &&
-      p.preise.some((pr) => passtZurKette(pr) && effektiverPreis(pr) != null) &&
-      (!zustand.nurAngebote || p.preise.some((pr) => passtZurKette(pr) && aktivesAngebot(pr))) &&
+      p.preise.some((pr) => passtZurKette(pr) && anzeigePreis(pr) != null) &&
+      (!zustand.nurAngebote ||
+        p.preise.some((pr) => passtZurKette(pr) && (aktivesAngebot(pr) || kommendesAngebot(pr)))) &&
       woerter.every((w) => p._suche.includes(w)));
 
     const sichtbar = treffer.slice(0, zustand.anzahl);
@@ -115,8 +118,8 @@ function leerText() {
 // Eine Produktkarte. Nach einer Änderung (Stern, +) wird nur diese Karte neu gezeichnet.
 function produktKarte(produkt) {
   const preise = produkt.preise
-    .filter((pr) => passtZurKette(pr) && effektiverPreis(pr) != null)
-    .sort((a, b) => effektiverPreis(a) - effektiverPreis(b)); // günstigster zuerst (mit Angeboten)
+    .filter((pr) => passtZurKette(pr) && anzeigePreis(pr) != null)
+    .sort((a, b) => anzeigePreis(a) - anzeigePreis(b)); // günstigster zuerst (mit Angeboten)
   const favorit = istFavorit(produkt.id);
   const details = [packung(produkt.packung), produkt.eigenmarke && 'Eigenmarke'].filter(Boolean).join(' · ');
 
@@ -162,8 +165,12 @@ function preisZeile(produkt, preis, neuZeichnen) {
       }, '+');
 
   const angebot = aktivesAngebot(preis);
-  const grundpreis = angebot?.grundpreis ?? preis.grundpreis;
-  const klassen = ['preis', abgelaufen && 'abgelaufen', angebot && 'im-angebot'].filter(Boolean).join(' ');
+  const kommend = kommendesAngebot(preis);
+  const grundpreis = (angebot ?? kommend)?.grundpreis ?? preis.grundpreis;
+  const zusatz = [grundpreis, appHinweis(angebot ?? kommend)].filter(Boolean).join(' · ');
+  const statt = streichPreis(preis);
+  const klassen = ['preis', abgelaufen && 'abgelaufen', angebot && 'im-angebot', kommend && 'demnaechst']
+    .filter(Boolean).join(' ');
 
   return el('li', { class: klassen },
     el('div', { class: 'kette-spalte' },
@@ -171,14 +178,15 @@ function preisZeile(produkt, preis, neuZeichnen) {
         el('span', { class: 'punkt', style: `background:${kettenFarbe(preis.kette)}` }),
         ketteText,
         angebot && el('span', { class: 'angebot-schild' }, bisText(angebot)),
+        kommend && el('span', { class: 'angebot-schild' }, abText(kommend)),
         abgelaufen && !angebot && el('span', { class: 'status' }, 'abgelaufen'),
         preis.status === 'alt' && !angebot && el('span', { class: 'status alt' }, 'älter'),
       ),
-      grundpreis && el('span', { class: 'grundpreis' }, grundpreis),
+      zusatz && el('span', { class: 'grundpreis' }, zusatz),
     ),
     el('span', { class: 'betrag-spalte' },
-      el('span', { class: 'betrag' }, euro(effektiverPreis(preis))),
-      angebot && preis.preis_cent != null && el('span', { class: 'streichpreis' }, euro(preis.preis_cent)),
+      el('span', { class: 'betrag' }, (angebot ?? kommend)?.ab ? `ab ${euro(anzeigePreis(preis))}` : euro(anzeigePreis(preis))),
+      statt != null && el('span', { class: 'streichpreis' }, euro(statt)),
     ),
     bedienung,
   );

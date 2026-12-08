@@ -61,13 +61,15 @@ function datenFelder(daten) {
   const meta = daten.meta;
   const geprueft = zuletztGeprueft();
   const quelle = {
-    github: 'Supermarktcheck.de',
+    github: 'Supermarktcheck.de, Angebote aus den Prospekten',
     beispiel: 'Beispieldaten (erfunden)',
   }[daten.herkunft?.art] ?? '–';
+  const angebote = daten.produkte.filter((p) => p.preise.some((pr) => pr.angebot)).length;
   return el('dl', { class: 'felder' },
     feld('Quelle', quelle),
     feld('Stand', datum(meta.stand)),
     feld('Produkte', daten.produkte.length.toLocaleString('de-DE')),
+    angebote > 0 && feld('Angebote', angebote.toLocaleString('de-DE')),
     holeToken() && feld('Zuletzt geprüft', geprueft ? zeitpunkt(geprueft) : 'noch nie'),
   );
 }

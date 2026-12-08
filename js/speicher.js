@@ -9,7 +9,7 @@
 // Name, Packung und Preis werden beim Hinzufügen mitgespeichert. So bleibt
 // der Eintrag lesbar, auch wenn das Produkt später aus den Daten verschwindet.
 
-import { effektiverPreis } from './preise.js';
+import { anzeigePreis } from './preise.js';
 
 const SCHLUESSEL_LISTE = 'einkauf.liste.v1';
 const SCHLUESSEL_FAVORITEN = 'einkauf.favoriten.v1';
@@ -69,7 +69,7 @@ export function hinzufuegen(produkt, preis) {
       menge: 1,
       name: produkt.name,
       packung: produkt.packung ?? null,
-      preis_cent: effektiverPreis(preis), // Ersatzwert, falls das Produkt später aus den Daten fällt
+      preis_cent: anzeigePreis(preis), // Ersatzwert, falls das Produkt später aus den Daten fällt
       status: preis.status,
       erledigt: false,
     });

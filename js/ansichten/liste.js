@@ -10,7 +10,7 @@ import {
 } from '../speicher.js';
 import { symbol } from '../symbole.js';
 import { mengenRegler } from '../bausteine.js';
-import { aktivesAngebot, effektiverPreis, bisText } from '../preise.js';
+import { aktivesAngebot, kommendesAngebot, anzeigePreis, appHinweis, bisText, abText } from '../preise.js';
 
 export function zeigeListe(ziel, daten) {
   function neuZeichnen() {
@@ -40,7 +40,7 @@ export function zeigeListe(ziel, daten) {
     // Offene zuerst, abgehakte ans Ende der Gruppe
     const sortiert = [...gruppe.filter((e) => !e.erledigt), ...gruppe.filter((e) => e.erledigt)];
     const zeilen = sortiert.map((e) => ({ eintrag: e, preis: aktuellerPreis(e, daten) }));
-    const summe = zeilen.reduce((s, z) => s + (effektiverPreis(z.preis) ?? 0) * z.eintrag.menge, 0);
+    const summe = zeilen.reduce((s, z) => s + (anzeigePreis(z.preis) ?? 0) * z.eintrag.menge, 0);
     const mitAbgelaufenen = zeilen.some((z) => z.preis?.status === 'abgelaufen' && !aktivesAngebot(z.preis));
     const erledigt = gruppe.filter((e) => e.erledigt).length;
     gesamt += summe;
@@ -60,7 +60,8 @@ export function zeigeListe(ziel, daten) {
   }
 
   const anzahlErledigt = eintraege.filter((e) => e.erledigt).length;
-  ziel.append(
+  // append() würde "false" als Text anzeigen -> leere Teile vorher herausfiltern
+  ziel.append(...[
     el('div', { class: 'gesamt' }, el('span', {}, 'Gesamt'), el('span', { class: 'betrag' }, euro(gesamt))),
     anzahlErledigt > 0 && el('button', {
       type: 'button',
@@ -74,7 +75,7 @@ export function zeigeListe(ziel, daten) {
         if (confirm('Die ganze Liste leeren?')) { listeLeeren(); neuZeichnen(); }
       },
     }, 'Liste leeren'),
-  );
+  ].filter(Boolean));
 }
 
 // Aktuellen Preis aus den Produktdaten holen. Fehlt das Produkt dort
@@ -89,12 +90,15 @@ function aktuellerPreis(eintrag, daten) {
 
 function eintragZeile(eintrag, preis, neuZeichnen) {
   const angebot = aktivesAngebot(preis);
+  const kommend = kommendesAngebot(preis);
   const abgelaufen = preis?.status === 'abgelaufen' && !angebot;
-  const einzel = effektiverPreis(preis);
-  const details = [packung(eintrag.packung), einzel != null && `je ${euro(einzel)}`].filter(Boolean).join(' · ');
+  const einzel = anzeigePreis(preis);
+  const details = [packung(eintrag.packung), einzel != null && `je ${euro(einzel)}`, appHinweis(angebot ?? kommend)]
+    .filter(Boolean).join(' · ');
   const umschalten = () => { erledigtUmschalten(eintrag.id); neuZeichnen(); };
   const schilder = [
     angebot && el('span', { class: 'angebot-schild' }, `Angebot ${bisText(angebot)}`),
+    kommend && el('span', { class: 'angebot-schild' }, `Angebot ${abText(kommend)}`),
     abgelaufen && el('span', { class: 'status' }, 'abgelaufen'),
     preis?.status === 'alt' && !angebot && el('span', { class: 'status alt' }, 'älter'),
   ].filter(Boolean);
@@ -121,7 +125,7 @@ function eintragZeile(eintrag, preis, neuZeichnen) {
           weniger: () => { aendereMenge(eintrag.id, -1); neuZeichnen(); },
           mehr: () => { aendereMenge(eintrag.id, 1); neuZeichnen(); },
         }),
-    el('span', { class: angebot ? 'betrag angebot' : 'betrag' }, einzel != null ? euro(einzel * eintrag.menge) : ''),
+    el('span', { class: angebot || kommend ? 'betrag angebot' : 'betrag' }, einzel != null ? euro(einzel * eintrag.menge) : ''),
   );
 }
 
